@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f7f0e8">
+<title>A Little Question for You</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500;600&display=swap');
+:root{--ink:#493b37;--rose:#a96f70;--gold:#b99a69;--cream:#fbf7f1;--sage:#77836c}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#eee5db;color:var(--ink);font-family:'DM Sans',sans-serif}
+.page{width:min(100%,520px);margin:0 auto;background:var(--cream);overflow:hidden;box-shadow:0 0 55px #59483a20;position:relative}
+.hero{min-height:100svh;display:flex;align-items:center;justify-content:center;text-align:center;padding:34px 25px;position:relative;background:radial-gradient(ellipse at 50% 45%,#fffdf9 0,#f8efe6 68%,#efe2d7 100%)}
+.hero:before,.hero:after{content:"";position:absolute;inset:13px;border:1px solid #c9ad8b;pointer-events:none}
+.hero:after{inset:19px;border:1px solid #ddcbb5}
+.corner{position:absolute;color:#a77d73;font-size:34px;opacity:.75}.tl{top:27px;left:29px}.tr{top:27px;right:29px}.bl{bottom:27px;left:29px}.br{bottom:27px;right:29px}
+.hero-content{position:relative;z-index:1;max-width:390px}.eyebrow{letter-spacing:.28em;text-transform:uppercase;font-size:10px;color:#9c8170}
+h1,h2,.script{font-family:'Cormorant Garamond',serif;font-weight:500}
+h1{font-size:clamp(48px,13vw,68px);line-height:.94;margin:22px 0 14px;color:#755653}
+.hero p{font-size:13px;line-height:1.8;color:#806f66}
+.seal{width:88px;height:88px;border:1px solid #c7a77f;border-radius:50%;margin:25px auto;display:grid;place-items:center;color:#a97970;font-family:'Cormorant Garamond';font-size:31px;background:#fff9f2}
+.btn{border:0;background:#85645d;color:#fffaf4;padding:14px 25px;border-radius:2px;letter-spacing:.12em;text-transform:uppercase;font-size:10px;cursor:pointer;transition:.25s;box-shadow:0 7px 18px #6d4e4220}
+.btn:hover{background:#694b47;transform:translateY(-2px)}.btn.secondary{background:transparent;color:#765d55;border:1px solid #bda18c;box-shadow:none}
+.section{padding:68px 27px;text-align:center;position:relative}.section h2{font-size:43px;line-height:1;margin:13px 0;color:#765653}.section p{font-size:13px;line-height:1.9;color:#796c64}
+.rule{width:65px;height:1px;background:#c6a77f;margin:20px auto}.floral{font-size:25px;color:#9b8174;letter-spacing:9px}
+.photo-frame{width:min(82%,320px);height:350px;margin:28px auto 12px;padding:9px;border:1px solid #c8ad91;background:#fffaf4;box-shadow:0 12px 35px #6b51401c;position:relative}
+.photo-frame img{width:100%;height:100%;object-fit:cover;display:block;background:linear-gradient(145deg,#eee1d5,#f9f2ea)}
+.photo-hint{font-size:10px!important;letter-spacing:.12em;text-transform:uppercase;color:#a18a79!important}
+.story{background:#f2e8df}.quote{font-family:'Cormorant Garamond';font-size:27px!important;line-height:1.35!important;color:#80605c!important}
+.question{background:linear-gradient(160deg,#f9f2e9,#eee0d5);padding-top:82px;padding-bottom:90px}
+.question h2{font-size:clamp(45px,12vw,62px);color:#805b59}
+.actions{display:flex;gap:12px;justify-content:center;align-items:center;margin-top:28px;min-height:58px;flex-wrap:wrap}
+.yes{background:#9c6d6d;font-size:11px;padding:16px 30px}.no{background:transparent;color:#8a6d63;border:1px solid #c6a99a;box-shadow:none}
+.footer{padding:30px;text-align:center;background:#e9dcd0;color:#816c61;font-family:'Cormorant Garamond';font-size:20px}
+.reveal{display:none;padding:78px 25px;text-align:center;background:#fbf6ef;min-height:75vh}.reveal.show{display:flex;flex-direction:column;justify-content:center;align-items:center}
+.reveal h2{font-size:58px;color:#a2676c;margin:12px}.heart{font-size:52px;animation:pulse 1.2s infinite}@keyframes pulse{50%{transform:scale(1.18)}}
+.petal{position:fixed;top:-30px;z-index:9;pointer-events:none;animation:fall linear forwards;font-size:20px}@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:.15}}
+.edit-note{font-size:10px;color:#9a877a;margin-top:22px}
+@media(min-width:700px){body{padding:25px 0}.page{border-radius:4px}}
+
+/* Luxury curtain-opening intro */
+#curtainIntro{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;overflow:hidden;background:#2a090f;color:#f8e8c8}
+#curtainIntro.is-opening{pointer-events:none}
+.curtain-panel{position:absolute;z-index:1;top:0;bottom:0;width:52%;background:
+ repeating-linear-gradient(90deg,transparent 0 5%,#00000018 5.5% 6%,transparent 7% 12%),
+ linear-gradient(90deg,#3a0713 0%,#7e1029 13%,#5b091b 25%,#a01e3c 37%,#620b20 52%,#8d1630 68%,#3b0715 100%);
+ box-shadow:inset 0 0 55px #180309, inset 0 0 0 2px #bd9651;transition:transform 1.85s cubic-bezier(.76,0,.18,1);will-change:transform}
+.curtain-panel:before{content:"";position:absolute;inset:18px;border:1px solid #d3ad67;opacity:.78}
+.curtain-panel:after{content:"❧  ✧  ❀  ✧  ❧";position:absolute;top:50%;color:#e5c27e;font:clamp(17px,3vw,30px) Georgia,serif;letter-spacing:.18em;white-space:nowrap;opacity:.82;text-shadow:0 0 14px #f6dca0}
+.curtain-left{left:0;border-right:3px solid #d7b46c}.curtain-left:after{right:8%;transform:translateY(-50%) rotate(90deg);transform-origin:right center}
+.curtain-right{right:0;border-left:3px solid #d7b46c}.curtain-right:after{left:8%;transform:translateY(-50%) rotate(-90deg);transform-origin:left center}
+.curtain-centerline{position:absolute;z-index:2;top:0;bottom:0;left:50%;width:2px;background:linear-gradient(transparent,#f3d89b 18%,#f3d89b 82%,transparent);box-shadow:0 0 14px #f4d49a}
+.curtain-welcome{position:relative;z-index:3;text-align:center;width:min(90%,560px);padding:28px;color:#f9e9c9;text-shadow:0 2px 14px #21050c;transition:opacity .55s ease,transform .7s ease}
+.curtain-welcome .intro-eyebrow{font:500 10px 'DM Sans',sans-serif;letter-spacing:.32em;color:#e8c88d}
+.curtain-heart{font:54px 'Cormorant Garamond',serif;color:#f0d39a;margin:20px 0;text-shadow:0 0 22px #e5b76c70}
+.curtain-welcome h1{font:500 clamp(42px,8vw,76px)/.95 'Cormorant Garamond',serif;color:#fff0d4;margin:10px 0 17px}
+.curtain-welcome p{font:13px/1.8 'DM Sans',sans-serif;color:#e9d5c1;margin:0 auto 27px;max-width:350px}
+#curtainOpenBtn{border:1px solid #f1d18e;background:linear-gradient(135deg,#f4dfaa,#c79a4d 55%,#f0d99d);color:#4b1720;padding:15px 27px;font:600 11px 'DM Sans',sans-serif;letter-spacing:.12em;border-radius:2px;cursor:pointer;box-shadow:0 8px 30px #09020670;transition:transform .2s,filter .2s}
+#curtainOpenBtn:hover{transform:translateY(-2px);filter:brightness(1.08)}
+#curtainIntro.is-opening .curtain-left{transform:translateX(-102%)}
+#curtainIntro.is-opening .curtain-right{transform:translateX(102%)}
+#curtainIntro.is-opening .curtain-welcome{opacity:0;transform:scale(.96)}
+#curtainIntro.is-opening .curtain-centerline{opacity:0;transition:opacity .35s}
+@media(max-width:560px){.curtain-panel{width:53%}.curtain-panel:before{inset:10px}.curtain-welcome{padding:20px}.curtain-welcome h1{font-size:clamp(39px,11vw,58px)}.curtain-welcome p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.curtain-panel{transition-duration:.45s}}
+
+</style>
+</head>
+<body>
+
+<div id="curtainIntro" aria-label="Romantic welcome">
+  <div class="curtain-panel curtain-left" aria-hidden="true"></div>
+  <div class="curtain-panel curtain-right" aria-hidden="true"></div>
+  <div class="curtain-centerline" aria-hidden="true"></div>
+  <div class="curtain-welcome">
+    <div class="intro-eyebrow">A SPECIAL MOMENT AWAITS</div>
+    <div class="curtain-heart">♡</div>
+    <h1>Just for Alishba</h1>
+    <p>Something beautiful is waiting behind the curtains...</p>
+    <button id="curtainOpenBtn">Open the Curtains ✧</button>
+  </div>
+</div>
+
+<main class="page">
+<section class="hero" id="home">
+  <span class="corner tl">❀</span><span class="corner tr">❀</span><span class="corner bl">❀</span><span class="corner br">❀</span>
+  <div class="hero-content">
+    <div class="eyebrow">A little something from my heart</div>
+    <div class="seal">♡</div>
+    <div class="eyebrow">For someone very special</div>
+    <h1 id="heroTitle">To My<br>Favourite Person</h1>
+    <p>I've been keeping a little question in my heart.<br>And I made this just for you.</p>
+    <button class="btn" id="openBtn">Open your surprise&nbsp; ✧</button>
+    <div class="edit-note">Made with love, just for you</div>
+  </div>
+</section>
+
+<div id="invitation" hidden>
+<section class="section">
+  <div class="floral">❧ ❀ ❧</div>
+  <div class="eyebrow">A story written in the stars</div>
+  <h2 id="names">Your Name <span style="color:#b88b80">&</span> Her Name</h2>
+  <div class="rule"></div>
+  <p>Some people make ordinary days feel extraordinary.<br>You are that person for me.</p>
+  <div class="photo-frame"><img id="couplePhoto" alt="A favourite memory together" src="assets/alishba-memory.webp"></div>
+  <label class="btn secondary" for="photoUpload">Add a photo</label>
+  <input id="photoUpload" type="file" accept="image/*" hidden>
+  <p class="photo-hint">A memory I never want to forget</p>
+</section>
+
+<section class="section story">
+  <div class="floral">✿</div>
+  <div class="eyebrow">If I could choose again</div>
+  <h2>It would always be you.</h2>
+  <div class="rule"></div>
+  <p class="quote">“You make my world softer, brighter, and more beautiful just by being in it.”</p>
+  <p>Thank you for every smile, every little moment, and every memory we've made. I can't wait for all the ones still waiting for us.</p>
+</section>
+
+<section class="section question" id="theQuestion">
+  <div class="floral">❀ ❧ ❀</div>
+  <div class="eyebrow">So, here goes my heart...</div>
+  <h2>Will you marry me?</h2>
+  <div class="rule"></div>
+  <p>I don't promise a perfect life.<br>I promise to keep choosing you, every single day.</p>
+  <div class="actions">
+    <button class="btn yes" id="yesBtn">YES, A THOUSAND TIMES! ♡</button>
+    <button class="btn no" id="noBtn">Not yet</button>
+  </div>
+</section>
+<section class="reveal" id="reveal">
+  <div class="heart">♥</div>
+  <div class="eyebrow">The beginning of forever</div>
+  <h2>You just made me<br>the happiest person!</h2>
+  <p>Here's to our forever, one beautiful day at a time.</p>
+  <div class="floral">❀ ❧ ❀</div>
+  <p>Want to tell me something? I would love to hear from you.</p>
+  <a class="btn" id="whatsappBtn" href="https://wa.me/923042478548?text=Alishba%2C%20I%20have%20something%20to%20tell%20you%20%E2%9D%A4" target="_blank" rel="noopener">Message me on WhatsApp&nbsp; ♡</a>
+</section>
+<footer class="footer">With all my love, <span id="signoff">Muhammad Junaid</span> ♡</footer>
+</div>
+</main>
+<script>
+// Curtain entrance: reveal the original proposal after the panels finish moving.
+const curtainIntro = document.getElementById('curtainIntro');
+const curtainOpenBtn = document.getElementById('curtainOpenBtn');
+let curtainsOpened = false;
+document.body.style.overflow = 'hidden';
+curtainOpenBtn.addEventListener('click', () => {
+  if (curtainsOpened) return;
+  curtainsOpened = true;
+  curtainOpenBtn.disabled = true;
+  curtainIntro.classList.add('is-opening');
+  window.setTimeout(() => {
+    curtainIntro.remove();
+    document.body.style.overflow = '';
+  }, 1950);
+});
+
+// PERSONALIZE THESE DETAILS before sharing your page:
+const proposal = {
+  yourName: "Muhammad Junaid",
+  theirName: "Alishba Sheikh"
+};
+document.title = `A question for ${proposal.theirName}`;
+document.getElementById('heroTitle').innerHTML = `To My<br>${proposal.theirName === "Her Name" ? "Favourite Person" : proposal.theirName}`;
+document.getElementById('names').innerHTML = `${proposal.yourName} <span style="color:#b88b80">&</span> ${proposal.theirName}`;
+document.getElementById('signoff').textContent = proposal.yourName;
+document.getElementById('whatsappBtn').href = `https://wa.me/923042478548?text=${encodeURIComponent(`Hi ${proposal.theirName}, I have something to tell you ❤`)}`;
+document.getElementById('openBtn').addEventListener('click',()=>{
+  document.getElementById('invitation').hidden=false;
+  document.getElementById('invitation').scrollIntoView({behavior:'smooth'});
+});
+document.getElementById('photoUpload').addEventListener('change',e=>{
+  const f=e.target.files[0]; if(f) document.getElementById('couplePhoto').src=URL.createObjectURL(f);
+});
+const noBtn=document.getElementById('noBtn');
+noBtn.addEventListener('click',()=>{
+  noBtn.textContent=['Are you sure? 🥺','Think one more time?','My heart says yes!','Give me a chance?'][Math.floor(Math.random()*4)];
+  noBtn.style.transform=`translate(${Math.random()*35-17}px,${Math.random()*18-9}px)`;
+});
+document.getElementById('yesBtn').addEventListener('click',()=>{
+  document.getElementById('theQuestion').style.display='none';
+  document.getElementById('reveal').classList.add('show');
+  document.getElementById('reveal').scrollIntoView({behavior:'smooth'});
+  for(let i=0;i<42;i++){const p=document.createElement('span');p.className='petal';p.textContent=['♡','♥','✿','❀'][i%4];p.style.left=Math.random()*100+'vw';p.style.animationDuration=(3+Math.random()*4)+'s';p.style.animationDelay=Math.random()*1.8+'s';document.body.appendChild(p);setTimeout(()=>p.remove(),8500);}
+});
+</script>
+</body>
+</html>
